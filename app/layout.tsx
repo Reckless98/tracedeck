@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { buildMetadata, siteMetadata } from "@/lib/metadata";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -22,12 +23,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  ...buildMetadata(),
   title: {
-    default: "TraceDeck",
-    template: "%s | TraceDeck",
+    default: siteMetadata.name,
+    template: `%s | ${siteMetadata.name}`,
   },
-  description:
-    "Premium observability dashboard for AI agents, spanning runs, prompts, costs, tool calls, failures, and incident response.",
   applicationName: "TraceDeck",
   keywords: [
     "AI observability",
@@ -36,6 +36,10 @@ export const metadata: Metadata = {
     "prompt management",
     "cost analytics",
   ],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08111c",
 };
 
 export default function RootLayout({

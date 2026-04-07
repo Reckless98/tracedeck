@@ -6,9 +6,8 @@ import { FileJson2, Sparkles, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { getImportValidationMessage, inferPayloadKind } from "@/lib/import-validation";
 import { demoImportPayload } from "@/lib/mock-data";
-
-type PayloadKind = "run" | "report" | "unknown";
 
 type ValidationState =
   | {
@@ -17,28 +16,10 @@ type ValidationState =
     }
   | {
       valid: true;
-      kind: PayloadKind;
+      kind: ReturnType<typeof inferPayloadKind>;
       preview: Record<string, unknown>;
       message: string;
     };
-
-function inferPayloadKind(value: unknown): PayloadKind {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return "unknown";
-  }
-
-  const record = value as Record<string, unknown>;
-
-  if ("traceId" in record && "costUsd" in record) {
-    return "run";
-  }
-
-  if ("severity" in record && "relatedRunIds" in record) {
-    return "report";
-  }
-
-  return "unknown";
-}
 
 export function ImportDemo() {
   const [raw, setRaw] = useState(JSON.stringify(demoImportPayload.run, null, 2));
@@ -46,7 +27,7 @@ export function ImportDemo() {
     valid: true,
     kind: "run",
     preview: demoImportPayload.run,
-    message: "Parsed a run payload with trace, model, and cost fields.",
+    message: getImportValidationMessage("run"),
   });
 
   const previewEntries = useMemo(() => {
@@ -68,12 +49,7 @@ export function ImportDemo() {
         valid: true,
         kind,
         preview: parsed,
-        message:
-          kind === "run"
-            ? "Parsed a run payload with trace, model, and cost fields."
-            : kind === "report"
-              ? "Parsed an incident report payload with severity and related runs."
-              : "JSON parsed successfully, but the shape does not match the demo run/report contract yet.",
+        message: getImportValidationMessage(kind),
       });
     } catch (error) {
       setValidation({
@@ -104,7 +80,7 @@ export function ImportDemo() {
         <CardHeader>
           <CardTitle className="text-white">Payload editor</CardTitle>
           <CardDescription className="text-white/55">
-            Paste a JSON payload or upload a file to preview how TraceDeck would classify it.
+            Paste JSON or upload a file to preview how TraceDeck would classify the payload.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -145,9 +121,9 @@ export function ImportDemo() {
         <Card className="rounded-[1.8rem] border-white/10 bg-white/6 backdrop-blur-xl">
           <CardHeader>
             <CardTitle className="text-white">Validation result</CardTitle>
-            <CardDescription className="text-white/55">
-              Instant, local-only parsing with the same shape expectations used across the demo.
-            </CardDescription>
+          <CardDescription className="text-white/55">
+            Instant, local-only parsing with the same shape expectations used across the app.
+          </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div

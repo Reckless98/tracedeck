@@ -2,16 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Activity,
-  BadgeDollarSign,
-  ClipboardPenLine,
-  FileWarning,
-  Import,
-  LayoutDashboard,
-  PlayCircle,
-  ShieldCheck,
-} from "lucide-react";
+import { BadgeDollarSign, ClipboardPenLine, FileWarning, Import, LayoutDashboard, PlayCircle, ShieldCheck } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -21,24 +12,64 @@ const navItems = [
   { href: "/prompts", label: "Prompts", description: "Versions and diffing", icon: ClipboardPenLine },
   { href: "/evals", label: "Evals", description: "Scorecards and regressions", icon: ShieldCheck },
   { href: "/costs", label: "Costs", description: "Spend and efficiency", icon: BadgeDollarSign },
-  { href: "/reports/edge-router-cache", label: "Reports", description: "Incident writeups", icon: FileWarning },
-  { href: "/import", label: "Import", description: "Payload preview demo", icon: Import },
+  {
+    href: "/reports/edge-router-cache",
+    label: "Reports",
+    description: "Incident writeups",
+    icon: FileWarning,
+    matchPrefix: "/reports",
+  },
+  { href: "/import", label: "Import", description: "Local payload preview", icon: Import },
 ];
 
-export function DashboardNav() {
+type DashboardNavProps = {
+  variant?: "desktop" | "mobile";
+};
+
+export function DashboardNav({ variant = "desktop" }: DashboardNavProps) {
   const pathname = usePathname();
 
-  return (
-    <>
-      <nav className="hidden lg:flex lg:flex-col lg:gap-2">
+  if (variant === "mobile") {
+    return (
+      <nav className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none">
         {navItems.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const activePrefix = item.matchPrefix ?? item.href;
+          const active = pathname === item.href || pathname.startsWith(`${activePrefix}/`);
           const Icon = item.icon;
 
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-all",
+                active
+                  ? "border-cyan-300/35 bg-cyan-300/10 text-white shadow-[0_18px_40px_-28px_rgba(76,214,255,0.6)]"
+                  : "border-white/8 bg-white/[0.04] text-white/60 hover:text-white",
+              )}
+            >
+              <Icon className="size-4" />
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+    );
+  }
+
+  return (
+    <nav className="flex flex-col gap-2">
+        {navItems.map((item) => {
+          const activePrefix = item.matchPrefix ?? item.href;
+          const active = pathname === item.href || pathname.startsWith(`${activePrefix}/`);
+          const Icon = item.icon;
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
                 "group flex items-center gap-4 rounded-[1.35rem] border px-4 py-3 transition-all",
                 active
@@ -64,44 +95,5 @@ export function DashboardNav() {
           );
         })}
       </nav>
-
-      <div className="scrollbar-none flex gap-2 overflow-x-auto pb-1 lg:hidden">
-        {navItems.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm transition-all",
-                active
-                  ? "border-cyan-300/35 bg-cyan-300/10 text-white"
-                  : "border-white/8 bg-white/[0.04] text-white/60 hover:text-white",
-              )}
-            >
-              <Icon className="size-4" />
-              {item.label}
-            </Link>
-          );
-        })}
-      </div>
-
-      <div className="rounded-[1.6rem] border border-white/8 bg-white/[0.04] p-5">
-        <div className="mb-4 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-cyan-100">
-            <Activity className="size-4.5" />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-white">Live control plane</p>
-            <p className="text-xs text-white/48">Premium mock data, wired like a real product</p>
-          </div>
-        </div>
-        <p className="text-sm leading-7 text-white/58">
-          TraceDeck centers the operator workflow: runs, prompts, evals, spend, and incident response in one dark-first surface.
-        </p>
-      </div>
-    </>
   );
 }

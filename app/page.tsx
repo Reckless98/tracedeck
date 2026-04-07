@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,6 +15,7 @@ import { LogoMark } from "@/components/trace-deck/logo-mark";
 import { ThemeToggle } from "@/components/trace-deck/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { formatCompactNumber, formatCurrency, formatPercent } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import { latestPromptFamilies, overviewStats, reports, runs } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +39,11 @@ const landingFeatures = [
       "Spend is broken down by model, tools, retries, and incident drivers so expensive failure modes stop hiding behind blended averages.",
   },
 ];
+
+export const metadata: Metadata = buildMetadata({
+  description:
+    "TraceDeck brings traces, prompt releases, evaluation drift, cost analytics, and incident response into one operator-grade surface.",
+});
 
 export default function Home() {
   const featuredRun = runs[0];
@@ -68,13 +75,15 @@ export default function Home() {
           <AnimatedIn className="space-y-8" delay={0.05}>
             <div className="space-y-5">
               <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-200/68">
-                Premium AI observability
+                Trace-first AI observability
               </p>
               <h1 className="max-w-4xl font-heading text-5xl tracking-[-0.04em] text-white text-balance sm:text-6xl lg:text-7xl">
                 Trace every agent run like it matters, because the expensive ones do.
               </h1>
               <p className="max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
-                TraceDeck is a polished, dark-first control plane for AI operators. It gives you the run timeline, tool behavior, prompt history, eval drift, spend pressure, and incident reporting in one coherent surface.
+                TraceDeck is a polished control plane for teams operating LLM and agent workflows.
+                It brings run timelines, prompt history, eval drift, spend pressure, and incident
+                reporting into one coherent surface.
               </p>
             </div>
 
@@ -96,7 +105,7 @@ export default function Home() {
                   "rounded-full border-white/10 bg-white/6 text-white hover:bg-white/10",
                 )}
               >
-                Try import demo
+                Open import preview
               </Link>
             </div>
 
@@ -104,7 +113,7 @@ export default function Home() {
               <div className="rounded-[1.8rem] border border-white/10 bg-white/6 p-5 backdrop-blur-xl">
                 <p className="text-xs uppercase tracking-[0.24em] text-white/42">Success rate</p>
                 <p className="mt-3 text-3xl font-semibold text-white">{formatPercent(overviewStats.successRate, 1)}</p>
-                <p className="mt-2 text-sm text-white/52">Across current mock production runs</p>
+                <p className="mt-2 text-sm text-white/52">Across the bundled production sample</p>
               </div>
               <div className="rounded-[1.8rem] border border-white/10 bg-white/6 p-5 backdrop-blur-xl">
                 <p className="text-xs uppercase tracking-[0.24em] text-white/42">14-day spend</p>
@@ -195,10 +204,14 @@ export default function Home() {
           <div className="rounded-[2rem] border border-white/10 bg-white/6 p-6 backdrop-blur-2xl sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="text-xs uppercase tracking-[0.28em] text-white/38">Portfolio note</p>
-                <h2 className="mt-3 font-heading text-3xl text-white">A dashboard worth shipping, not apologizing for.</h2>
+                <p className="text-xs uppercase tracking-[0.28em] text-white/38">Why it holds together</p>
+                <h2 className="mt-3 font-heading text-3xl text-white">
+                  A cohesive operator surface, not a disconnected UI kit.
+                </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-7 text-white/58">
-                  This build is intentionally product-shaped: connected routes, credible data, reusable primitives, strong documentation, and a structure that can grow into a real backend later without starting over.
+                  The routes share linked data, reusable primitives, consistent metadata, and
+                  operator-first language so the app reads like software, not a landing page
+                  exercise.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">

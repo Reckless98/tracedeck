@@ -1030,7 +1030,7 @@ export const reports: IncidentReport[] = [
     rootCause:
       "A custom exporter merged event records and tool-call records into the same nested array, violating the importer contract.",
     detectionGap:
-      "The import demo validated top-level fields but did not display nested contract warnings clearly enough for self-hosted operators.",
+      "The import preview validated top-level fields but did not display nested contract warnings clearly enough for self-hosted operators.",
     relatedRunIds: ["run_import_schema_probe"],
     timeline: [
       {
@@ -1240,11 +1240,16 @@ export function getPromptVersionsByFamily(family: string) {
 }
 
 export const latestPromptFamilies = Array.from(
-  new Map(
-    [...promptVersions]
-      .sort((left, right) => right.releasedAt.localeCompare(left.releasedAt))
-      .map((prompt) => [prompt.family, prompt]),
-  ).values(),
+  [...promptVersions]
+    .sort((left, right) => right.releasedAt.localeCompare(left.releasedAt))
+    .reduce((families, prompt) => {
+      if (!families.has(prompt.family)) {
+        families.set(prompt.family, prompt);
+      }
+
+      return families;
+    }, new Map<string, PromptVersion>())
+    .values(),
 );
 
 export const runStatusCounts = runs.reduce(

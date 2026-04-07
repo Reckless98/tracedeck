@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AlertTriangle, GaugeCircle, ShieldCheck, Trophy } from "lucide-react";
 
 import { EvalRadarCard } from "@/components/trace-deck/chart-blocks";
@@ -5,12 +6,19 @@ import { MetricCard } from "@/components/trace-deck/metric-card";
 import { PageHeader } from "@/components/trace-deck/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDateTime, formatPercent } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import { evalSuites } from "@/lib/mock-data";
 
 const regressionCount = evalSuites.filter((suite) => suite.trend < 0).length;
 const totalCoverage = evalSuites.reduce((count, suite) => count + suite.coverage, 0);
 const averagePassRate =
   evalSuites.reduce((count, suite) => count + suite.passRate, 0) / evalSuites.length;
+
+export const metadata: Metadata = buildMetadata({
+  title: "Evals",
+  description:
+    "Track evaluation coverage, pass rate, and regression signals before prompt or agent behavior drifts in production.",
+});
 
 export default function EvalsPage() {
   return (

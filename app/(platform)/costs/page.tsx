@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BanknoteArrowUp, Coins, Flame, PiggyBank } from "lucide-react";
 
 import {
@@ -9,10 +10,17 @@ import { MetricCard } from "@/components/trace-deck/metric-card";
 import { PageHeader } from "@/components/trace-deck/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, formatPercent } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import { costSeries, modelMix, overviewStats } from "@/lib/mock-data";
 
 const averageDailySpend = overviewStats.spend14d / costSeries.length;
 const modelPremiumShare = modelMix.find((item) => item.name === "gpt-5.4")?.value ?? 0;
+
+export const metadata: Metadata = buildMetadata({
+  title: "Costs",
+  description:
+    "Understand spend by model mix, retry burn, and incident-driven overhead before costs become opaque.",
+});
 
 export default function CostsPage() {
   return (
@@ -27,7 +35,7 @@ export default function CostsPage() {
         <MetricCard
           label="14-day spend"
           value={formatCurrency(overviewStats.spend14d)}
-          detail="Total modeled spend across the demo analytics window."
+          detail="Total modeled spend across the bundled analytics window."
           icon={<Coins className="size-5" />}
         />
         <MetricCard
@@ -43,7 +51,7 @@ export default function CostsPage() {
           icon={<PiggyBank className="size-5" />}
         />
         <MetricCard
-          label="Premium model share"
+          label="Top-tier model share"
           value={formatPercent(modelPremiumShare)}
           detail="Portion of spend carried by the highest-capability model tier."
           icon={<BanknoteArrowUp className="size-5" />}
@@ -68,7 +76,8 @@ export default function CostsPage() {
             <div className="rounded-[1.5rem] border border-white/8 bg-black/20 p-5">
               <p className="text-xs uppercase tracking-[0.24em] text-white/36">Observation</p>
               <p className="mt-3 text-sm leading-7 text-white/58">
-                The most expensive layer is still premium model usage, but the sharpest week-over-week jump comes from retry burn attached to unstable tools and weak stop conditions.
+                The most expensive layer is still top-tier model usage, but the sharpest week-over-week
+                jump comes from retry burn attached to unstable tools and weak stop conditions.
               </p>
             </div>
             <div className="rounded-[1.5rem] border border-white/8 bg-black/20 p-5">
@@ -80,7 +89,8 @@ export default function CostsPage() {
             <div className="rounded-[1.5rem] border border-cyan-300/18 bg-cyan-300/8 p-5">
               <p className="text-xs uppercase tracking-[0.24em] text-cyan-100/70">Budget note</p>
               <p className="mt-3 text-sm leading-7 text-cyan-50/80">
-                This demo intentionally frames spend in terms of system behavior and operator leverage, which is the part portfolio reviewers usually wish dashboards showed more clearly.
+                Spend is framed in terms of operator leverage, not vanity totals. That makes it easier
+                to spot where reliability work will save money fastest.
               </p>
             </div>
           </CardContent>

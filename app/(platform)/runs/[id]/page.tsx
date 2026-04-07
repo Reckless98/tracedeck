@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Coins, Layers3, ShieldCheck, TimerReset, Waypoints } from "lucide-react";
@@ -9,10 +10,29 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatCompactNumber, formatCurrency, formatDateTime, formatDuration } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import { getPromptVersionById, getReportById, getRunById, runs } from "@/lib/mock-data";
 
 export function generateStaticParams() {
   return runs.map((run) => ({ id: run.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const run = getRunById(id);
+
+  if (!run) {
+    notFound();
+  }
+
+  return buildMetadata({
+    title: run.agent,
+    description: run.summary,
+  });
 }
 
 export default async function RunDetailPage({

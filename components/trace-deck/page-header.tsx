@@ -31,7 +31,7 @@ export function PageHeader({
         <h1 className="font-heading text-3xl tracking-tight text-white md:text-4xl">{title}</h1>
         <p className="max-w-2xl text-sm leading-7 text-white/68 md:text-base">{description}</p>
       </div>
-      {actions ? <div className="flex items-center gap-3">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
     </div>
   );
 }

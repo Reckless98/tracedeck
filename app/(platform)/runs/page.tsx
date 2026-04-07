@@ -1,12 +1,20 @@
+import type { Metadata } from "next";
 import { Activity, Clock3, TriangleAlert, WandSparkles } from "lucide-react";
 
 import { MetricCard } from "@/components/trace-deck/metric-card";
 import { PageHeader } from "@/components/trace-deck/page-header";
 import { RunList } from "@/components/trace-deck/run-list";
 import { formatPercent } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import { overviewStats, runStatusCounts, runs } from "@/lib/mock-data";
 
 const sortedRuns = [...runs].sort((left, right) => right.startedAt.localeCompare(left.startedAt));
+
+export const metadata: Metadata = buildMetadata({
+  title: "Runs",
+  description:
+    "Search traces by status, model, workflow, or summary and drill into the timeline behind each run.",
+});
 
 export default function RunsPage() {
   return (

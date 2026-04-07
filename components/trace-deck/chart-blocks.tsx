@@ -218,7 +218,7 @@ export function ModelMixChart() {
       <CardHeader>
         <CardTitle className="text-white">Model mix</CardTitle>
         <CardDescription className="text-white/55">
-          Premium models lead the budget, but retries are still where the waste hides.
+          Top-tier models lead the budget, but retries are still where the waste hides.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">

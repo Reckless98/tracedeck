@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ShieldAlert, Siren, Users } from "lucide-react";
@@ -11,10 +12,29 @@ import { PageHeader } from "@/components/trace-deck/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDateTime } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import { getReportById, getRunById, reports } from "@/lib/mock-data";
 
 export function generateStaticParams() {
   return reports.map((report) => ({ id: report.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const report = getReportById(id);
+
+  if (!report) {
+    notFound();
+  }
+
+  return buildMetadata({
+    title: report.title,
+    description: report.summary,
+  });
 }
 
 export default async function ReportDetailPage({
@@ -104,7 +124,7 @@ export default async function ReportDetailPage({
             <CardHeader>
               <CardTitle className="text-white">Root cause and detection gap</CardTitle>
               <CardDescription className="text-white/55">
-                Concise incident writing with enough detail to be credible during a portfolio review.
+                Concise incident writing with enough detail to support debugging and follow-up work.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-2">

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Activity,
@@ -18,6 +19,7 @@ import { IncidentStatusBadge, SeverityBadge } from "@/components/trace-deck/stat
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCompactNumber, formatCurrency, formatDateTime, formatPercent } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import {
   latestPromptFamilies,
   overviewStats,
@@ -26,6 +28,12 @@ import {
   runs,
 } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Dashboard",
+  description:
+    "Monitor run health, prompt changes, cost pressure, and active incidents from a single operator dashboard.",
+});
 
 export default function DashboardPage() {
   return (
@@ -43,7 +51,7 @@ export default function DashboardPage() {
                 "rounded-full border-white/10 bg-white/6 text-white hover:bg-white/10",
               )}
             >
-              Import demo
+              Import preview
             </Link>
             <Link
               href="/reports/edge-router-cache"
@@ -71,7 +79,7 @@ export default function DashboardPage() {
           label="14-day spend"
           value={formatCurrency(overviewStats.spend14d)}
           delta="+6.8%"
-          detail="Model, tools, storage, and retry burn across the current mock window."
+          detail="Model, tools, storage, and retry burn across the current 14-day window."
           icon={<Coins className="size-5" />}
         />
         <MetricCard

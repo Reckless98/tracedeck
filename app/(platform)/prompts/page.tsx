@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { GitCompareArrows, ShieldCheck, Sparkles, TimerReset } from "lucide-react";
 
 import { MetricCard } from "@/components/trace-deck/metric-card";
@@ -6,7 +7,14 @@ import { PromptDiffViewer } from "@/components/trace-deck/prompt-diff-viewer";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDateTime } from "@/lib/format";
+import { buildMetadata } from "@/lib/metadata";
 import { latestPromptFamilies, promptVersions } from "@/lib/mock-data";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Prompts",
+  description:
+    "Review prompt releases, compare versions, and connect prompt changes to operational outcomes.",
+});
 
 export default function PromptsPage() {
   const newestPrompt = promptVersions.at(-1)!;

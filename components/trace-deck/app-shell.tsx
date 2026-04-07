@@ -17,7 +17,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="sticky top-4 flex h-[calc(100vh-2rem)] w-full flex-col rounded-[2rem] border border-white/10 bg-black/35 p-6 shadow-[0_35px_120px_-48px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
             <LogoMark href="/" />
             <div className="mt-8 flex-1 space-y-6 overflow-y-auto pr-1">
-              <DashboardNav />
+              <DashboardNav variant="desktop" />
             </div>
             <div className="mt-6 rounded-[1.6rem] border border-white/8 bg-white/[0.04] p-5">
               <div className="flex items-center justify-between">
@@ -64,7 +64,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <ThemeToggle />
               </div>
             </div>
-            <DashboardNav />
+            <div className="lg:hidden">
+              <DashboardNav variant="mobile" />
+            </div>
           </div>
 
           <main className="space-y-6 pb-8">{children}</main>

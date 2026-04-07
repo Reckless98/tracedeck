@@ -1,5 +1,3 @@
-import { format } from "date-fns";
-
 export function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -41,10 +39,35 @@ export function formatDuration(durationMs: number) {
   return `${hours}h ${remainderMinutes}m`;
 }
 
+function getUtcParts(value: string, includeTime: boolean) {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    ...(includeTime
+      ? {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }
+      : {}),
+    timeZone: "UTC",
+  });
+
+  return Object.fromEntries(
+    formatter
+      .formatToParts(new Date(value))
+      .filter((part) => part.type !== "literal")
+      .map((part) => [part.type, part.value]),
+  ) as Record<"day" | "hour" | "minute" | "month" | "year", string>;
+}
+
 export function formatDateTime(value: string) {
-  return format(new Date(value), "MMM d, yyyy HH:mm 'UTC'");
+  const parts = getUtcParts(value, true);
+  return `${parts.month} ${parts.day}, ${parts.year} ${parts.hour}:${parts.minute} UTC`;
 }
 
 export function formatDate(value: string) {
-  return format(new Date(value), "MMM d, yyyy");
+  const parts = getUtcParts(value, false);
+  return `${parts.month} ${parts.day}, ${parts.year}`;
 }
